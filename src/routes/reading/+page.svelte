@@ -9,6 +9,11 @@
 <script>
     let books2026 = [
         {
+            title: "His Majesty's Dragon",
+            goodreads_link: "https://www.goodreads.com/en/book/show/28876.His_Majesty_s_Dragon",
+            author: "Naomi Novik",
+        },
+        {
             title: "Challenger",
             goodreads_link: "https://www.goodreads.com/en/book/show/199798785-challenger",
             author: "Adam Higginbotham",
