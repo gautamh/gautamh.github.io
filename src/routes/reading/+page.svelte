@@ -9,6 +9,17 @@
 <script>
     let books2026 = [
         {
+            title: "The Calculating Stars",
+            goodreads_link: "https://www.goodreads.com/book/show/33080122-the-calculating-stars",
+            author: "Mary Robinette Kowal",
+        },
+        {
+            title: "The Eagle and the Hart",
+            goodreads_link: "https://www.goodreads.com/en/book/show/77264775-the-eagle-and-the-hart",
+            author: "Helen Castor",
+            notes_link: "https://drive.google.com/file/d/1RpmaE0woBTkPWcsIqAGcktSP1mloQKRt/view?usp=sharing"
+        },
+        {
             title: "His Majesty's Dragon",
             goodreads_link: "https://www.goodreads.com/en/book/show/28876.His_Majesty_s_Dragon",
             author: "Naomi Novik",
