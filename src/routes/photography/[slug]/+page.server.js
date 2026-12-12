@@ -8,6 +8,10 @@ const thumbsBaseDir = path.resolve('static/thumbs');
 const thumbsPublicPath = '/thumbs'; // Base URL path for thumbnails
 
 const ALBUM_MAP = {
+    "fall-26": {
+      albumName: "Fall 2026",
+      albumDescription: "Fall 2026 photos",
+    },
     "summer-26": {
       albumName: "Summer 2026",
       albumDescription: "Summer 2026 photos",

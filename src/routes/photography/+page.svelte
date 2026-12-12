@@ -2,6 +2,12 @@
     import Album from './Album.svelte';
     let albums = [
         {
+            "title": "Fall 2026",
+            "album_desc": "Fall 2026 photos.",
+            "img_src": "/thumbs/fall-26/fall_26_t-3.jpg",
+            "link": "/photography/fall-26"
+        },
+        {
             "title": "Summer 2026",
             "album_desc": "Summer 2026 photos.",
             "img_src": "/thumbs/summer-26/summer_26_t-4.jpg",
