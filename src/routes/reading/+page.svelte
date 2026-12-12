@@ -9,6 +9,18 @@
 <script>
     let books2026 = [
         {
+            title: "How to Rule the World",
+            goodreads_link: "https://www.goodreads.com/en/book/show/244970115-how-to-rule-the-world",
+            author: "Theo Baker",
+            notes_link: "https://drive.google.com/file/d/1len0dsT4yJ5jRWIHbdV2joAAojI_jK9y/view?usp=drive_link"
+        },
+        {
+            title: "Prequel",
+            goodreads_link: "https://www.goodreads.com/en/book/show/168677579-prequel",
+            author: "Rachel Maddow",
+            notes_link: "https://drive.google.com/file/d/104F8ljlgpf8hyUHBGlSVdP4a-8y9Jmqj/view?usp=drive_link"
+        },
+        {
             title: "The Calculating Stars",
             goodreads_link: "https://www.goodreads.com/book/show/33080122-the-calculating-stars",
             author: "Mary Robinette Kowal",
