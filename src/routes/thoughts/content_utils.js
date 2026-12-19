@@ -1,7 +1,5 @@
 import { compile } from 'mdsvex';
 import { google } from 'googleapis';
-import { GOOGLE_APPLICATION_CREDENTIALS } from '$env/static/private';
-import { GCP_PROJECT } from '$env/static/private';
 import remarkGfm from 'remark-gfm';
 import remarkDirective from 'remark-directive';
 import remarkParse from 'remark-parse';
@@ -158,10 +156,17 @@ export const POST_MAP = {
   }
 
 export async function getAuthClient() {
+    if (!process.env.GOOGLE_APPLICATION_CREDENTIALS || !process.env.GCP_PROJECT) {
+      try {
+        process.loadEnvFile();
+      } catch {
+        // .env file may not exist if env vars are provided directly
+      }
+    }
     return await callWithRetries(async () => {
         return await google.auth.getClient({
-          keyFilename: GOOGLE_APPLICATION_CREDENTIALS,
-          projectId: GCP_PROJECT,
+          keyFilename: process.env.GOOGLE_APPLICATION_CREDENTIALS,
+          projectId: process.env.GCP_PROJECT,
           scopes: ['https://www.googleapis.com/auth/documents.readonly'],
         });
       }, 2);

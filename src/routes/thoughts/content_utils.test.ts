@@ -2,7 +2,6 @@ import { afterEach, beforeEach, expect, describe, it, test, vi } from 'vitest';
 import { compileMdsvex, callWithRetries } from './content_utils';
 import { docToArchieML, readElements } from './doc_to_archieml';
 
-vi.mock('$env/static/private', () => import.meta.env);
 vi.mock('googleapis', () => {
   return {
     default: () => ({}),

@@ -1,12 +1,11 @@
 <!-- +layout.svelte -->
 <script>
-    import { page } from "$app/stores"
-    import { base } from '$app/paths';
+    import { page } from "$app/state"
     /**
 	 * @type {string}
 	 */
      export let href;
-    $: active = $page.url.pathname === href
+    $: active = page.url.pathname === href
 
 </script>  
 <svelte:head>
@@ -58,7 +57,7 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav mr-auto">
-                        <li class="nav-item {($page.url.pathname === '/')? 'active' : 'inactive'}">
+                        <li class="nav-item {(page.url.pathname === '/')? 'active' : 'inactive'}">
                             <a class="nav-link" href="/#">Home <span class="sr-only">(current)</span></a>
                         </li>
                         <li class="nav-item">
@@ -67,13 +66,13 @@
                         <li class="nav-item">
                             <a class="nav-link" href="/#writing">Writing</a>
                         </li>
-                        <li class="nav-item {($page.url.pathname.includes('/photography'))? 'active' : 'inactive'}">
+                        <li class="nav-item {(page.url.pathname.includes('/photography'))? 'active' : 'inactive'}">
                             <a class="nav-link" href="/photography">Photography</a>
                         </li>
-                        <li class="nav-item {($page.url.pathname.includes('/thoughts'))? 'active' : 'inactive'}">
+                        <li class="nav-item {(page.url.pathname.includes('/thoughts'))? 'active' : 'inactive'}">
                             <a class="nav-link" href="/thoughts">Thoughts</a>
                         </li>
-                        <li class="nav-item {($page.url.pathname === '/reading')? 'active' : 'inactive'}">
+                        <li class="nav-item {(page.url.pathname === '/reading')? 'active' : 'inactive'}">
                             <a class="nav-link" href="/reading">Reading</a>
                         </li>
                     </ul>
