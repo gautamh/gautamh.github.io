@@ -2,21 +2,15 @@ import { afterEach, beforeEach, expect, describe, it, test, vi } from 'vitest';
 import { compileMdsvex, callWithRetries } from './content_utils';
 import { docToArchieML, readElements } from './doc_to_archieml';
 
-function setupMocks() {
-  vi.mock('$env/static/private', () => import.meta.env);
-  vi.mock('googleapis', () => {
-    return {
-      default: () => ({}),
-      google: {}
-    }
-  });
-}
+vi.mock('$env/static/private', () => import.meta.env);
+vi.mock('googleapis', () => {
+  return {
+    default: () => ({}),
+    google: {}
+  };
+});
 
-describe('content_utils test', async () => {
-
-  beforeEach(() => {
-    setupMocks();
-  });
+describe('content_utils test', () => {
 
   test('compileMdsvex basic', async () => {
     const rawMd = 
@@ -79,10 +73,6 @@ describe('content_utils test', async () => {
 });
 
 describe('callWithRetries', () => {
-
-  beforeEach(() => {
-    setupMocks();
-  });
 
   it('should retry the function a specified number of times if it throws an error', async () => {
 
