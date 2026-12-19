@@ -12,8 +12,7 @@
      export let data;
 
 </script>
-<body>
-    <article>
+<article>
         <h1>
             Thoughts
         </h1>
@@ -41,4 +40,3 @@
             </li>
         </ul>
     </article>
-</body>

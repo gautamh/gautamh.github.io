@@ -190,8 +190,7 @@
         @import "../../lib/photography/photography.scss";
     </style>
 </svelte:head>
-<body>
-    <div class="row main-content">
+<div class="row main-content">
         <div class="col-md-10 offset-md-1" id="photos">
             <h1>Photography</h1>
         </div>
@@ -201,4 +200,3 @@
             {/each}
         </div>
     </div>
-</body>

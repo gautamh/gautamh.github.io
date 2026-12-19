@@ -48,8 +48,7 @@
         @import '../lib/home.scss';
     </style>
 </svelte:head>
-<body>
-    <main role="main" >
+<main role="main" >
     <div class="row header">
         <div class="header-left col-md-10 offset-md-1">
             <nav class="navbar navbar-expand-lg navbar-light navbar-static-top bg-light">
@@ -93,4 +92,3 @@
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/fancybox/3.5.7/jquery.fancybox.min.js" integrity="sha256-yt2kYMy0w8AbtF89WXb2P1rfjcP/HTHLT7097U8Y5b8=" crossorigin="anonymous"></script>
 </footer>
-</body>

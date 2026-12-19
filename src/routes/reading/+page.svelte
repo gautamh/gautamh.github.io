@@ -655,8 +655,7 @@
     ];
 </script>
 
-<body>
-    <article>
+<article>
         <h1>
             Reading
         </h1>
@@ -712,4 +711,3 @@
             {/each}
         </ul>
     </article>
-</body>
