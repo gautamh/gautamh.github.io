@@ -1,16 +1,13 @@
 import { afterEach, beforeEach, expect, describe, it, test, vi } from 'vitest';
 import { compileMdsvex, callWithRetries } from './content_utils';
+import { docToArchieML, readElements } from './doc_to_archieml';
 
 function setupMocks() {
   vi.mock('$env/static/private', () => import.meta.env);
-  vi.mock('@newswire/doc-to-archieml', () => {
-    return {
-      default: () => ({})
-    }
-  });
   vi.mock('googleapis', () => {
     return {
-      default: () => ({})
+      default: () => ({}),
+      google: {}
     }
   });
 }
@@ -125,5 +122,68 @@ describe('callWithRetries', () => {
 
   afterEach(() => {
     vi.restoreAllMocks()
+  });
+});
+
+describe('docToArchieML', () => {
+  it('extracts paragraphs, links, and bullet lists into ArchieML', async () => {
+    const mockClient = {
+      documents: {
+        get: vi.fn().mockResolvedValue({
+          data: {
+            body: {
+              content: [
+                {
+                  paragraph: {
+                    elements: [{ textRun: { content: 'title: My Post\n' } }]
+                  }
+                },
+                {
+                  paragraph: {
+                    elements: [
+                      { textRun: { content: 'link: ' } },
+                      {
+                        textRun: {
+                          content: 'Example',
+                          textStyle: { link: { url: 'https://example.com' } }
+                        }
+                      },
+                      { textRun: { content: '\n' } }
+                    ]
+                  }
+                },
+                {
+                  paragraph: {
+                    elements: [{ textRun: { content: '[items]\n' } }]
+                  }
+                },
+                {
+                  paragraph: {
+                    bullet: { listId: 'list-1' },
+                    elements: [{ textRun: { content: 'first item\n' } }]
+                  }
+                },
+                {
+                  paragraph: {
+                    bullet: { listId: 'list-1' },
+                    elements: [{ textRun: { content: 'second item\n' } }]
+                  }
+                }
+              ]
+            }
+          }
+        })
+      }
+    };
+
+    const result = await docToArchieML({ client: mockClient, documentId: 'doc-123' });
+    expect(mockClient.documents.get).toHaveBeenCalledWith({ documentId: 'doc-123' });
+    expect(result.title).toBe('My Post');
+    expect(result.link).toBe('<a href="https://example.com">Example</a>');
+    expect(result.items).toEqual(['first item', 'second item']);
+  });
+
+  it('returns empty string for empty document body', () => {
+    expect(readElements({})).toBe('');
   });
 });

@@ -1,4 +1,4 @@
-import { docToArchieML } from '@newswire/doc-to-archieml';
+import { docToArchieML } from './doc_to_archieml.js';
 import {POST_MAP, compileMdsvex, callWithRetries, getAuthClient} from './content_utils.js';
 
 export async function load() {
