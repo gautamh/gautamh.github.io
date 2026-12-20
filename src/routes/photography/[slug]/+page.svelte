@@ -20,7 +20,7 @@
 <div class="row main-content">
     <div id="photo-imgs" class="row col-md-10 offset-md-1">
         {#each data.albumItems as albumItem}
-            <Photo img_src={albumItem.photoUrl} caption="" img_src_thumb={albumItem.thumbUrl} />
+            <Photo img_src={albumItem.photoUrl} caption={albumItem.caption} img_src_thumb={albumItem.thumbUrl} />
         {/each}
     </div>
 </div>

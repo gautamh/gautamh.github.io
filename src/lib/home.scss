@@ -206,3 +206,39 @@ body {
         display: block;
     }
 }
+
+.exif-caption {
+    line-height: 1.45;
+}
+
+.exif-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #fff;
+    margin-bottom: 0.25rem;
+}
+
+.exif-gear {
+    font-size: 0.85rem;
+    color: #e0e0e0;
+}
+
+.exif-settings {
+    font-size: 0.8rem;
+    color: #b5b5b5;
+}
+
+@media (orientation: landscape) and (max-height: 550px) {
+    .exif-gear,
+    .exif-settings {
+        display: none;
+    }
+
+    .fancybox-caption:has(.exif-caption):not(:has(.exif-title)) {
+        display: none;
+    }
+
+    .exif-title {
+        margin-bottom: 0;
+    }
+}

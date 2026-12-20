@@ -3,6 +3,7 @@
         import Project from './Project.svelte';
         import Writing from './Writing.svelte';
         import Photo from './Photo.svelte';
+        export let data;
         let projects = [
         {
             "title": "Tech Contributions Monitor",
@@ -85,113 +86,6 @@
             "link": "https://issuu.com/dukedpr/docs/dprfall2014_1/8"
         }
     ];
-    let photos = [
-        {
-            "img_src": "/photos/site_photos-44.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-44.jpg",
-            "caption": "Leaning into Manhattanhenge"
-        },
-        {
-            "img_src": "/photos/site_photos-48.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-48.jpg",
-            "caption": "The Little Red Lighthouse"
-        },
-        {
-            "img_src": "/photos/site_photos-1.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-1.jpg",
-            "caption": "Sunset over Goat Rocks"
-        },
-        {
-            "img_src": "/photos/site_photos-2.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-2.jpg",
-            "caption": "Into the lens"
-        },
-        {
-            "img_src": "/photos/site_photos-3.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-3.jpg",
-            "caption": "Looking into the sunset"
-        },
-        {
-            "img_src": "/photos/site_photos-4.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-4.jpg",
-            "caption": "San Francisco City Hall"
-        },
-        {
-            "img_src": "/photos/site_photos-5.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-5.jpg",
-            "caption": "A tree in snow"
-        },
-        {
-            "img_src": "/photos/site_photos-6.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-6.jpg",
-            "caption": "Sihlpromenade, Zürich"
-        },
-        {
-            "img_src": "/photos/site_photos-51.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-51.jpg",
-            "caption": "Corona"
-        },
-        {
-            "img_src": "/photos/site_photos-8.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-8.jpg",
-            "caption": "Shadows on the wall"
-        },
-        {
-            "img_src": "/photos/site_photos-9.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-9.jpg",
-            "caption": "A swan"
-        },
-        {
-            "img_src": "/photos/site_photos-43.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-43.jpg",
-            "caption": "Grey mist"
-        },
-        {
-            "img_src": "/photos/site_photos-52.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-52.jpg",
-            "caption": "Eclipse at Lac Fraser"
-        },
-        {
-            "img_src": "/photos/site_photos-49.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-49.jpg",
-            "caption": "Tree Trio"
-        },
-        {
-            "img_src": "/photos/site_photos-14.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-14.jpg",
-            "caption": "Stars over Wadi Rum"
-        },
-        {
-            "img_src": "/photos/site_photos-16.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-16.jpg",
-            "caption": "Whirling Dervishes"
-        },
-        {
-            "img_src": "/photos/site_photos-34.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-34.jpg",
-            "caption": "Snowfall"
-        },
-        {
-            "img_src": "/photos/site_photos-47.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-47.jpg",
-            "caption": "Fall Spectra"
-        },
-        {
-            "img_src": "/photos/site_photos-20.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-20.jpg",
-            "caption": "Market Street"
-        },
-        {
-            "img_src": "/photos/site_photos-53.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-53.jpg",
-            "caption": "Cherry Blossoms"
-        },
-        {
-            "img_src": "/photos/site_photos-45.jpg",
-            "img_src_thumb": "/thumbs/site_photos_t-45.jpg",
-            "caption": "Manhattanhenge at Madame Tussauds"
-        }
-    ];
     </script>
     <svelte:head>
         <title>Gautam Hathi</title>
@@ -223,7 +117,7 @@
             <p>In my free time I like to take photos. Here are some samples, with more on the <a href="../../photography">Photography</a> page (click to enlarge):</p>
         </div>
         <div class="row col-md-10 offset-md-1" id="photo-imgs"> 
-            {#each photos as photo}
+            {#each data.photos as photo}
                 <Photo img_src={photo.img_src} caption={photo.caption} img_src_thumb={photo.img_src_thumb} />
             {/each}
         </div>

@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { error } from '@sveltejs/kit';
+import { formatExifCaption, readExifFromFile } from '../../../lib/photography/exif.js';
 
 const photosBaseDir = path.resolve('static/photos');
 const photosPublicPath = '/photos'; // Base URL path for full photos
@@ -188,8 +189,12 @@ export async function load({ params }) {
                     }
                 }
 
+                // Extract EXIF metadata at build time for Fancybox lightbox caption
+                const exif = readExifFromFile(path.join(albumDiskPath, photoFile));
+                const caption = formatExifCaption(exif);
+
                 // Add the pair to our results array (always add if pattern matches)
-                albumItems.push({ photoUrl, thumbUrl });
+                albumItems.push({ photoUrl, thumbUrl, caption });
 
             } else {
                  // Optional: Log files that don't match the expected pattern
